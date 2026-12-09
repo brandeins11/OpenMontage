@@ -18,8 +18,7 @@ concurrency:
 jobs:
   validate:
     name: Validate Python
-    runs-on: ubuntu-latest
-
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '"ubuntu-latest"') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
